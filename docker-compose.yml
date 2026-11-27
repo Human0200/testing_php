@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    environment:
+      # Override here if needed; values from .env still apply
+      AI_DEMO: ${AI_DEMO:-1}
+      AI_API_URL: ${AI_API_URL:-https://api.openai.com/v1/chat/completions}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+      AI_TIMEOUT: ${AI_TIMEOUT:-120}
+    volumes:
+      # Live-reload кода при разработке
+      - ./:/var/www/html
+    restart: unless-stopped

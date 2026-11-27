@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "language": "PHP",
+    "level": "intermediate",
+    "topic": "демо-набор",
+    "question_count": 20
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "question": "Что вернёт выражение: `[] == false` в PHP?",
+      "options": [
+        { "id": "a", "text": "true" },
+        { "id": "b", "text": "false" },
+        { "id": "c", "text": "null" },
+        { "id": "d", "text": "TypeError" }
+      ],
+      "correct_option_id": "a",
+      "explanation": "При нестрогом сравнении пустой массив приводится к false, поэтому `[] == false` даёт true. Для строгого сравнения используйте `===`."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "question": "Какой оператор используется для объединения массивов с сохранением ключей без перезаписи существующих?",
+      "options": [
+        { "id": "a", "text": "+" },
+        { "id": "b", "text": "array_merge()" },
+        { "id": "c", "text": ".." },
+        { "id": "d", "text": "array_combine()" }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Оператор `+` объединяет массивы, оставляя значения левого массива при совпадении ключей. `array_merge()` для числовых ключей переиндексирует, а для строковых — перезаписывает."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "question": "Что делает `===` в PHP?",
+      "options": [
+        { "id": "a", "text": "Сравнивает только значения с приведением типов" },
+        { "id": "b", "text": "Сравнивает значения и типы без приведения" },
+        { "id": "c", "text": "Проверяет идентичность объектов по ссылке всегда" },
+        { "id": "d", "text": "Это синтаксис присваивания" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "`===` — строгое сравнение: значение и тип должны совпадать, без type juggling. Для объектов `===` также означает одну и ту же ссылку."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "question": "Какая функция безопаснее для подключения SQL-запросов с параметрами?",
+      "options": [
+        { "id": "a", "text": "mysqli_query с конкатенацией строк" },
+        { "id": "b", "text": "Prepared statements (PDO/mysqli)" },
+        { "id": "c", "text": "eval() над SQL" },
+        { "id": "d", "text": "addslashes() и ручная сборка" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Prepared statements отделяют данные от SQL и защищают от SQL-инъекций. Конкатенация и addslashes не считаются надёжной защитой."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "question": "Что вернёт `count(null)` в PHP 8+?",
+      "options": [
+        { "id": "a", "text": "0 без предупреждений" },
+        { "id": "b", "text": "null" },
+        { "id": "c", "text": "TypeError" },
+        { "id": "d", "text": "false" }
+      ],
+      "correct_option_id": "c",
+      "explanation": "Начиная с PHP 8.1 (и ужесточаясь в 8.x), передача null в count() приводит к TypeError, потому что ожидается Countable|array."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "question": "Чем `require` отличается от `include`?",
+      "options": [
+        { "id": "a", "text": "Ничем, это синонимы" },
+        { "id": "b", "text": "require при ошибке завершает скрипт (fatal), include выдаёт warning и продолжает" },
+        { "id": "c", "text": "include работает только с классами" },
+        { "id": "d", "text": "require нельзя использовать внутри функций" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "При отсутствии файла `require`/`require_once` приводят к fatal error, а `include`/`include_once` — к warning, и выполнение может продолжить работу."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "question": "Какой модификатор видимости делает свойство доступным только внутри класса?",
+      "options": [
+        { "id": "a", "text": "public" },
+        { "id": "b", "text": "protected" },
+        { "id": "c", "text": "private" },
+        { "id": "d", "text": "static" }
+      ],
+      "correct_option_id": "c",
+      "explanation": "`private` ограничивает доступ текущим классом. `protected` доступен ещё и наследникам, `public` — отовсюду. `static` — не про видимость."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "question": "Что такое `declare(strict_types=1);`?",
+      "options": [
+        { "id": "a", "text": "Включает строгую типизацию аргументов/возвратов в текущем файле" },
+        { "id": "b", "text": "Делает PHP статически типизированным языком глобально" },
+        { "id": "c", "text": "Отключает слабую типизацию во всех подключаемых файлах" },
+        { "id": "d", "text": "Включает режим только для классов" }
+      ],
+      "correct_option_id": "a",
+      "explanation": "Директива действует на уровне файла: для вызовов функций/методов из этого файла включается строгая проверка скалярных типов."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "question": "Какой результат у `\"10\" + \"2.5 apples\"` (нестрогий контекст)?",
+      "options": [
+        { "id": "a", "text": "\"102.5 apples\"" },
+        { "id": "b", "text": "12.5 (с предупреждением о нечисловой строке в современных PHP)" },
+        { "id": "c", "text": "TypeError всегда" },
+        { "id": "d", "text": "null" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Оператор `+` числовой: строки приводятся к числам. `\"2.5 apples\"` станет 2.5, итог 12.5; в PHP 8+ это сопровождается предупреждением."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "question": "Для чего нужен `?->` (nullsafe operator)?",
+      "options": [
+        { "id": "a", "text": "Для принудительного создания объекта" },
+        { "id": "b", "text": "Чтобы безопасно вызвать метод/свойство, если слева null" },
+        { "id": "c", "text": "Для проверки типов на null" },
+        { "id": "d", "text": "Это алиас isset()" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "`$obj?->method()` вернёт null, если `$obj` равен null, вместо ошибки обращения к свойству/методу у null."
+    },
+    {
+      "id": "q11",
+      "type": "single",
+      "question": "Что делает `yield`?",
+      "options": [
+        { "id": "a", "text": "Завершает скрипт" },
+        { "id": "b", "text": "Возвращает значение из генератора и приостанавливает функцию" },
+        { "id": "c", "text": "Создаёт новый поток OS" },
+        { "id": "d", "text": "Клонирует объект" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "`yield` используется в generator-функциях: отдаёт очередное значение и сохраняет состояние до следующего next()."
+    },
+    {
+      "id": "q12",
+      "type": "single",
+      "question": "Как правильно экранировать вывод в HTML?",
+      "options": [
+        { "id": "a", "text": "echo $userInput" },
+        { "id": "b", "text": "htmlspecialchars($userInput, ENT_QUOTES, 'UTF-8')" },
+        { "id": "c", "text": "urlencode($userInput) всегда" },
+        { "id": "d", "text": "strip_tags достаточно всегда" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Для HTML-контекста используйте htmlspecialchars/htmlentities с ENT_QUOTES. urlencode — для URL, strip_tags не заменяет экранирование."
+    },
+    {
+      "id": "q13",
+      "type": "single",
+      "question": "Что вернёт `array_key_exists('a', ['a' => null])`?",
+      "options": [
+        { "id": "a", "text": "false" },
+        { "id": "b", "text": "true" },
+        { "id": "c", "text": "null" },
+        { "id": "d", "text": "Warning" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "`array_key_exists` проверяет наличие ключа, даже если значение null. `isset()` в этом случае вернул бы false."
+    },
+    {
+      "id": "q14",
+      "type": "single",
+      "question": "Какой интерфейс реализуют объекты, которые можно перебирать в foreach?",
+      "options": [
+        { "id": "a", "text": "JsonSerializable" },
+        { "id": "b", "text": "Traversable (обычно через Iterator/IteratorAggregate)" },
+        { "id": "c", "text": "Stringable" },
+        { "id": "d", "text": "ArrayAccess только" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Для foreach объект должен быть Traversable — чаще через Iterator или IteratorAggregate. ArrayAccess даёт доступ по ключу, но сам по себе не делает объект итерируемым."
+    },
+    {
+      "id": "q15",
+      "type": "single",
+      "question": "Что делает `composer dump-autoload`?",
+      "options": [
+        { "id": "a", "text": "Устанавливает все пакеты заново" },
+        { "id": "b", "text": "Пересобирает карту автозагрузки классов" },
+        { "id": "c", "text": "Удаляет vendor" },
+        { "id": "d", "text": "Публикует пакет в Packagist" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "Команда обновляет файлы автозагрузки (classmap/psr-4) без полной переустановки зависимостей."
+    },
+    {
+      "id": "q16",
+      "type": "single",
+      "question": "Чем `??` отличается от `?:`?",
+      "options": [
+        { "id": "a", "text": "`??` срабатывает только на null/несуществующее, `?:` — на любое falsy-значение" },
+        { "id": "b", "text": "Они полностью эквивалентны" },
+        { "id": "c", "text": "`?:` работает только с массивами" },
+        { "id": "d", "text": "`??` приводит типы, а `?:` нет" }
+      ],
+      "correct_option_id": "a",
+      "explanation": "`$a ?? $b` подставит `$b`, если `$a` не задан или null. `$a ?: $b` подставит `$b` при любом falsy (`0`, `''`, `false`, `[]`…)."
+    },
+    {
+      "id": "q17",
+      "type": "single",
+      "question": "Какой HTTP-код обычно означает успешное создание ресурса?",
+      "options": [
+        { "id": "a", "text": "200" },
+        { "id": "b", "text": "201" },
+        { "id": "c", "text": "204" },
+        { "id": "d", "text": "301" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "201 Created — ресурс создан. 200 OK — общий успех, 204 — успех без тела, 301 — постоянный редирект."
+    },
+    {
+      "id": "q18",
+      "type": "single",
+      "question": "Что произойдёт при сравнении `0 == \"foo\"` в PHP 8+?",
+      "options": [
+        { "id": "a", "text": "true, как в PHP 7" },
+        { "id": "b", "text": "false (из-за изменений в string-to-number сравнении)" },
+        { "id": "c", "text": "TypeError" },
+        { "id": "d", "text": "null" }
+      ],
+      "correct_option_id": "b",
+      "explanation": "В PHP 8 изменили правила нестрогого сравнения чисел и нечисловых строк: `0 == \"foo\"` теперь false (раньше было true)."
+    },
+    {
+      "id": "q19",
+      "type": "single",
+      "question": "Для чего используют `final` у класса?",
+      "options": [
+        { "id": "a", "text": "Чтобы запретить наследование от класса" },
+        { "id": "b", "text": "Чтобы сделать все методы private" },
+        { "id": "c", "text": "Чтобы ускорить автозагрузку" },
+        { "id": "d", "text": "Чтобы запретить создание экземпляров" }
+      ],
+      "correct_option_id": "a",
+      "explanation": "`final class` нельзя расширить. Запрет создания экземпляров — это abstract (или private constructor), не final."
+    },
+    {
+      "id": "q20",
+      "type": "single",
+      "question": "Какой способ предпочтителен для хранения паролей?",
+      "options": [
+        { "id": "a", "text": "md5($password)" },
+        { "id": "b", "text": "sha1($password . $salt)" },
+        { "id": "c", "text": "password_hash() / password_verify()" },
+        { "id": "d", "text": "base64_encode($password)" }
+      ],
+      "correct_option_id": "c",
+      "explanation": "`password_hash` использует современные алгоритмы (bcrypt/argon2) с солью. md5/sha1 и base64 непригодны для хранения паролей."
+    }
+  ]
+}
