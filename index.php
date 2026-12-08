@@ -9,6 +9,7 @@ $levels = $config['quiz']['levels'];
 $count = (int) $config['quiz']['question_count'];
 $demo = (getenv('AI_DEMO') ?: '0') === '1';
 $hasKey = $demo || (($config['ai']['api_key'] ?? '') !== '');
+$mcpQuizzes = QuizStorage::listAll();
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -79,6 +80,27 @@ $hasKey = $demo || (($config['ai']['api_key'] ?? '') !== '');
         <p class="hint">Ограничения по времени нет. Можно спокойно разбирать каждый вопрос.</p>
       </form>
     </div>
+
+    <?php if (!empty($mcpQuizzes)): ?>
+      <div class="panel" style="margin-top: 20px;">
+        <h2 style="margin-top: 0;">Тесты, созданные через MCP</h2>
+        <div class="list">
+          <?php foreach ($mcpQuizzes as $item): ?>
+            <div class="item" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <div>
+                <div class="meta">
+                  <?= h($item['language']) ?>
+                  · <?= h($levels[$item['level']] ?? $item['level']) ?>
+                  · <?= (int) $item['question_count'] ?> вопр.
+                </div>
+                <div><?= h($item['topic'] !== '' ? $item['topic'] : 'общие основы языка') ?></div>
+              </div>
+              <a class="btn" href="quiz.php?id=<?= rawurlencode($item['id']) ?>">Пройти</a>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+    <?php endif; ?>
   </div>
 
   <script>

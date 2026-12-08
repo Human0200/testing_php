@@ -1,0 +1,513 @@
+{
+    "meta": {
+        "language": "PHP",
+        "level": "intermediate",
+        "topic": "Современный PHP 8+, типы, ООП, замыкания и ловушки",
+        "question_count": 20,
+        "id": "php-20261205-105731-489e",
+        "created_at": "2026-12-05T11:00:54+00:00",
+        "source": "mcp"
+    },
+    "questions": [
+        {
+            "id": "q1",
+            "type": "single",
+            "question": "Что вернёт выражение в PHP 8?\n```php\n$a = ['x' => 0];\necho $a['x'] ?? 10;\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "10"
+                },
+                {
+                    "id": "b",
+                    "text": "0"
+                },
+                {
+                    "id": "c",
+                    "text": "null"
+                },
+                {
+                    "id": "d",
+                    "text": "Warning: Undefined array key"
+                }
+            ],
+            "correct_option_id": "b",
+            "explanation": "Оператор `??` (null coalescing) проверяет только `null` и отсутствие ключа без генерации предупреждения. Значение `0` не является `null`, поэтому `0 ?? 10` вернёт `0`. Ошибка многих — путать `??` с тернарным оператором `?:`, который для `0` вернул бы `10`."
+        },
+        {
+            "id": "q2",
+            "type": "single",
+            "question": "Что выведет следующий код?\n```php\necho match ('1') {\n    1 => 'int',\n    true => 'bool',\n    default => 'other',\n};\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "'int'"
+                },
+                {
+                    "id": "b",
+                    "text": "UnhandledMatchError"
+                },
+                {
+                    "id": "c",
+                    "text": "'other'"
+                },
+                {
+                    "id": "d",
+                    "text": "'bool'"
+                }
+            ],
+            "correct_option_id": "c",
+            "explanation": "Выражение `match` в PHP 8+ использует строгое сравнение (`===`) и является выражением, возвращающим значение. Поскольку строка `'1'` не равна числу `1` строго, ветка `1` не сработает, а сработает `default`. Для `switch` с нестрогим `==` сработала бы ветка `1`."
+        },
+        {
+            "id": "q3",
+            "type": "single",
+            "question": "Что выведет код?\n```php\n$x = 10;\n$fn = function () use ($x) {\n    $x = 20;\n};\n$fn();\necho $x;\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "10"
+                },
+                {
+                    "id": "b",
+                    "text": "20"
+                },
+                {
+                    "id": "c",
+                    "text": "null"
+                },
+                {
+                    "id": "d",
+                    "text": "Fatal error: Undefined variable $x"
+                }
+            ],
+            "correct_option_id": "a",
+            "explanation": "В обычных анонимных функциях `function () {}` внешние переменные нужно явно захватывать через `use ($x)`. При захвате по значению изменение `$x` внутри замыкания не влияет на внешнюю переменную, если не указано `use (&$x)`. Стрелочные функции `fn()` захватывают переменные автоматически, но только по значению."
+        },
+        {
+            "id": "q4",
+            "type": "single",
+            "question": "Что произойдёт при попытке изменить `readonly`-свойство объекта после его инициализации в конструкторе, если изменение происходит внутри публичного метода того же класса?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Значение успешно обновится, так как метод внутри класса"
+                },
+                {
+                    "id": "b",
+                    "text": "Значение останется прежним без ошибки"
+                },
+                {
+                    "id": "c",
+                    "text": "Выбросится Warning, но значение изменится"
+                },
+                {
+                    "id": "d",
+                    "text": "Выбросится Error: Cannot modify readonly property"
+                }
+            ],
+            "correct_option_id": "d",
+            "explanation": "В PHP 8.1+ свойство `readonly` можно инициализировать только один раз — внутри области видимости класса (обычно в конструкторе), после чего его нельзя перезаписывать даже изнутри методов этого класса. Попытка изменить `readonly`-свойство после инициализации вызывает `Error: Cannot modify readonly property`."
+        },
+        {
+            "id": "q5",
+            "type": "single",
+            "question": "Что вернёт выражение в PHP 8+, если `$user` равен `null`?\n```php\n$user?->getProfile()?->city\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Выбросится TypeError"
+                },
+                {
+                    "id": "b",
+                    "text": "Выражение вернёт null без ошибки"
+                },
+                {
+                    "id": "c",
+                    "text": "Выражение вернёт пустую строку ''"
+                },
+                {
+                    "id": "d",
+                    "text": "Выбросится Warning: Attempt to read property on null"
+                }
+            ],
+            "correct_option_id": "b",
+            "explanation": "Оператор `nullsafe` (`?->`) прерывает цепочку вызовов и возвращает `null`, если левый операнд равен `null`, не вызывая следующие методы/свойства. Это избавляет от вложенных проверок `if ($user !== null)`. Если `$user` не объект и не `null` (например, массив), будет `Error`."
+        },
+        {
+            "id": "q6",
+            "type": "single",
+            "question": "Какой результат вернёт `array_filter([0, '0', 'a', '', null])`?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "[0 => '0', 1 => 'a']"
+                },
+                {
+                    "id": "b",
+                    "text": "[0 => 'a']"
+                },
+                {
+                    "id": "c",
+                    "text": "[2 => 'a']"
+                },
+                {
+                    "id": "d",
+                    "text": "[1 => '0', 2 => 'a']"
+                }
+            ],
+            "correct_option_id": "c",
+            "explanation": "Функция `array_filter($arr)` без callback-функции удаляет все элементы, которые приводятся к `false` (`0`, `'0'`, `''`, `null`, `false`, `[]`). При этом ключи массива сохраняются, поэтому элемент с индексом `2` (`'a'`) останется под ключом `2`. Чтобы переиндексировать массив, нужно дополнительно вызвать `array_values()`."
+        },
+        {
+            "id": "q7",
+            "type": "single",
+            "question": "В чём разница между `Status::from('unknown')` и `Status::tryFrom('unknown')` для `enum Status: string` в PHP 8.1+?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Status::tryFrom('unknown') вернёт null, а Status::from('unknown') выбросит ValueError"
+                },
+                {
+                    "id": "b",
+                    "text": "Оба метода вернут null"
+                },
+                {
+                    "id": "c",
+                    "text": "Оба метода выбросят ValueError"
+                },
+                {
+                    "id": "d",
+                    "text": "Status::from() вернёт первый case enum, а tryFrom() — null"
+                }
+            ],
+            "correct_option_id": "a",
+            "explanation": "`BackedEnum` (перечисление со скалярным типом `string` или `int`) предоставляет методы `from()` и `tryFrom()`. `Status::from('unknown')` выбрасывает `ValueError`, если значение не найдено, тогда как `Status::tryFrom('unknown')` безопасно возвращает `null`."
+        },
+        {
+            "id": "q8",
+            "type": "single",
+            "question": "Что вернёт `ChildClass::who()`, если в `ChildClass` метод не переопределён?\n```php\nclass BaseClass {\n    public static function who(): string {\n        return static::class;\n    }\n}\n\nclass ChildClass extends BaseClass {}\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Всегда BaseClass"
+                },
+                {
+                    "id": "b",
+                    "text": "Ошибку компиляции, если метод не переопределён в ChildClass"
+                },
+                {
+                    "id": "c",
+                    "text": "null, если свойство не переопределено"
+                },
+                {
+                    "id": "d",
+                    "text": "ChildClass (класс, от которого вызван метод)"
+                }
+            ],
+            "correct_option_id": "d",
+            "explanation": "В PHP `static::` реализует позднее статическое связывание (Late Static Binding): обращение идёт к классу, в контексте которого метод был вызван в рантайме (`ChildClass`), а не к классу, где метод объявлен (`BaseClass`). Для ссылки на класс объявления используется `self::`."
+        },
+        {
+            "id": "q9",
+            "type": "single",
+            "question": "Какое утверждение о генераторах (`yield`) в PHP верно?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Генератор сразу вычисляет все значения и хранит их в памяти как массив"
+                },
+                {
+                    "id": "b",
+                    "text": "Генератор вычисляет значения лениво и не позволяет повторно пройти по уже завершённому объекту Generator"
+                },
+                {
+                    "id": "c",
+                    "text": "Генератор всегда можно перемотать через rewind() после завершения цикла foreach"
+                },
+                {
+                    "id": "d",
+                    "text": "Функция с yield возвращает array при первом обращении"
+                }
+            ],
+            "correct_option_id": "b",
+            "explanation": "Генератор в PHP (функция с `yield`) возвращает объект `Generator`, который вычисляется лениво и не загружает всю последовательность в память сразу. Повторно проитерировать один и тот же экземпляр `Generator` после его завершения нельзя — это выбросит `Exception: Cannot traverse an already closed generator`."
+        },
+        {
+            "id": "q10",
+            "type": "single",
+            "question": "В файле включено `declare(strict_types=1);`. Что произойдёт при вызове `add('42', 1)`?\n```php\nfunction add(int $a, int $b): int {\n    return $a + $b;\n}\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Вернёт 42, так как строка числовая"
+                },
+                {
+                    "id": "b",
+                    "text": "Выбросит Warning, но приведёт к int"
+                },
+                {
+                    "id": "c",
+                    "text": "Выбросит TypeError"
+                },
+                {
+                    "id": "d",
+                    "text": "Вернёт '42' как строку"
+                }
+            ],
+            "correct_option_id": "c",
+            "explanation": "При `declare(strict_types=1);` в вызывающем файле PHP не выполняет неявных скалярных преобразований (кроме `int` -> `float`). Передача `'42'` в параметр типа `int` выбросит `TypeError`. Без `strict_types=1` PHP привёл бы `'42'` к `42`."
+        },
+        {
+            "id": "q11",
+            "type": "single",
+            "question": "В чём классическая ловушка цикла `foreach ($items as &$item)` без последующего `unset($item)`?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Переменная $val остаётся ссылкой на последний элемент массива, что может случайно перезаписать его в следующем цикле"
+                },
+                {
+                    "id": "b",
+                    "text": "Цикл создаёт глубокую копию массива перед началом итерации"
+                },
+                {
+                    "id": "c",
+                    "text": "PHP автоматически удаляет ссылку $val сразу после закрывающей скобки foreach"
+                },
+                {
+                    "id": "d",
+                    "text": "Итерация по ссылке запрещена в PHP 8+ и вызывает Fatal error"
+                }
+            ],
+            "correct_option_id": "a",
+            "explanation": "По умолчанию в PHP оператор `foreach ($arr as &$val)` создаёт ссылку на последний элемент массива, и переменная `$val` остаётся ссылкой после окончания цикла. Если далее использовать `$val` в другом `foreach ($arr as $val)` без `unset($val)`, на каждой итерации будет перезаписываться последний элемент массива. Поэтому после `foreach` по ссылке нужно делать `unset($val)`."
+        },
+        {
+            "id": "q12",
+            "type": "single",
+            "question": "Что сделает вызов `json_decode('{invalid}', true, 512, JSON_THROW_ON_ERROR)`?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Вернёт пустой массив []"
+                },
+                {
+                    "id": "b",
+                    "text": "Вернёт false"
+                },
+                {
+                    "id": "c",
+                    "text": "Вернёт null и запишет код в json_last_error()"
+                },
+                {
+                    "id": "d",
+                    "text": "Выбросит исключение JsonException"
+                }
+            ],
+            "correct_option_id": "d",
+            "explanation": "`json_decode($json, true, 512, JSON_THROW_ON_ERROR)` при невалидном JSON выбрасывает исключение `JsonException`. Без флага `JSON_THROW_ON_ERROR` функция возвращает `null`, что легко спутать с валидным JSON-значением `null`, если не проверять `json_last_error()`."
+        },
+        {
+            "id": "q13",
+            "type": "single",
+            "question": "Как в PHP 8+ интерпретируется конструкция без переменной исключения?\n```php\ntry {\n    doSomething();\n} catch (RuntimeException) {\n    return false;\n}\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Синтаксическая ошибка: переменная после типа исключения обязательна"
+                },
+                {
+                    "id": "b",
+                    "text": "Валидный синтаксис PHP 8+: исключение перехватывается без создания переменной"
+                },
+                {
+                    "id": "c",
+                    "text": "Исключение перехватывается только если включён strict_types=1"
+                },
+                {
+                    "id": "d",
+                    "text": "Блок catch выполнится, но исключение пробросится дальше автоматически"
+                }
+            ],
+            "correct_option_id": "b",
+            "explanation": "В PHP 8.0+ в `catch (Throwable)` или `catch (Exception)` можно не указывать переменную исключения, если она не нужна: `catch (InvalidArgumentException) { ... }`. Это стандартный синтаксис non-capturing catches."
+        },
+        {
+            "id": "q14",
+            "type": "single",
+            "question": "Дан массив `$data = ['token' => null];`. Что вернут `isset($data['token'])` и `array_key_exists('token', $data)`?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Обе вернут true"
+                },
+                {
+                    "id": "b",
+                    "text": "Обе вернут false"
+                },
+                {
+                    "id": "c",
+                    "text": "isset() вернёт false, а array_key_exists() вернёт true"
+                },
+                {
+                    "id": "d",
+                    "text": "isset() вернёт true, а array_key_exists() выбросит TypeError"
+                }
+            ],
+            "correct_option_id": "c",
+            "explanation": "`array_key_exists('k', $arr)` проверяет наличие ключа даже если его значение равно `null`, тогда как `isset($arr['k'])` для `['k' => null]` вернёт `false`. Это частая причина багов при работе с опциональными полями в DTO/JSON."
+        },
+        {
+            "id": "q15",
+            "type": "single",
+            "question": "Что выведет код в PHP 8+?\n```php\nfunction f($a, $b) {\n    echo \"$a - $b\";\n}\n\nf(b: 2, a: 1);\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "1 - 2"
+                },
+                {
+                    "id": "b",
+                    "text": "2 - 1"
+                },
+                {
+                    "id": "c",
+                    "text": "Error: Unknown named parameter"
+                },
+                {
+                    "id": "d",
+                    "text": "Fatal error: Named arguments must follow positional order"
+                }
+            ],
+            "correct_option_id": "a",
+            "explanation": "В PHP 8.0+ появились именованные аргументы (named arguments). Аргументы `b: 2, a: 1` сопоставятся по именам параметров независимо от порядка, поэтому `$a = 1`, `$b = 2`."
+        },
+        {
+            "id": "q16",
+            "type": "single",
+            "question": "Какое ограничение накладывает модификатор `readonly class` в PHP 8.2+?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Разрешает добавлять динамические свойства через $obj->extra = 1"
+                },
+                {
+                    "id": "b",
+                    "text": "Делает все методы класса final"
+                },
+                {
+                    "id": "c",
+                    "text": "Позволяет объявлять свойства без указания типа"
+                },
+                {
+                    "id": "d",
+                    "text": "Делает все объявленные свойства readonly (они обязаны иметь тип) и запрещает динамические свойства"
+                }
+            ],
+            "correct_option_id": "d",
+            "explanation": "В PHP 8.2+ классы, помеченные как `readonly class User`, делают все свои объявленные свойства `readonly` и запрещают динамические свойства. Все свойства в таком классе обязаны иметь указанный тип; объявление нетипизированного свойства вызывает фатальную ошибку компиляции."
+        },
+        {
+            "id": "q17",
+            "type": "single",
+            "question": "Каков результат сравнения `$a == $b` и `$a === $b`?\n```php\n$a = (object) ['x' => 1];\n$b = (object) ['x' => 1];\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Оба выражения вернут true"
+                },
+                {
+                    "id": "b",
+                    "text": "$a == $b вернёт true, а $a === $b вернёт false"
+                },
+                {
+                    "id": "c",
+                    "text": "$a == $b вернёт false, а $a === $b вернёт true"
+                },
+                {
+                    "id": "d",
+                    "text": "Оба выражения вернут false"
+                }
+            ],
+            "correct_option_id": "b",
+            "explanation": "Оператор `===` сравнивает объекты по идентичности экземпляра (указывают ли две переменные на один и тот же объект в памяти), а `==` сравнивает тип класса и значения свойств. Два разных объекта `new stdClass()` с одинаковыми свойствами равны по `==`, но не по `===`."
+        },
+        {
+            "id": "q18",
+            "type": "single",
+            "question": "Что вернёт функция `test()`?\n```php\nfunction test(): string {\n    try {\n        return 'try';\n    } finally {\n        return 'finally';\n    }\n}\n```",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "'try'"
+                },
+                {
+                    "id": "b",
+                    "text": "'catch'"
+                },
+                {
+                    "id": "c",
+                    "text": "'finally'"
+                },
+                {
+                    "id": "d",
+                    "text": "Fatal error: return not allowed in finally"
+                }
+            ],
+            "correct_option_id": "c",
+            "explanation": "В PHP блок `finally` выполняется всегда — как при нормальном завершении `try`, так и при перехвате исключения, даже если в `try` или `catch` есть `return`. Если в `finally` также есть `return`, он перезапишет возвращаемое значение из `try`/`catch`."
+        },
+        {
+            "id": "q19",
+            "type": "single",
+            "question": "Что делает выражение `$fn = strlen(...);` в PHP 8.1+?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Создаёт объект Closure для функции strlen (First-class callable syntax)"
+                },
+                {
+                    "id": "b",
+                    "text": "Вызывает strlen с пустым набором аргументов (variadic call)"
+                },
+                {
+                    "id": "c",
+                    "text": "Синтаксическая ошибка в PHP 8+"
+                },
+                {
+                    "id": "d",
+                    "text": "Возвращает имя функции в виде строки 'strlen'"
+                }
+            ],
+            "correct_option_id": "a",
+            "explanation": "В PHP 8.1+ `Closure::fromCallable` дополнился более коротким синтаксисом First-class callable: `$fn = strlen(...);`. Это создаёт объект `Closure`, привязанный к указанной функции или методу, без необходимости писать строку с именем функции."
+        },
+        {
+            "id": "q20",
+            "type": "single",
+            "question": "Класс использует два трейта (`use TraitA, TraitB;`), в обоих объявлен метод `log()`. Что произойдёт, если не указать дополнительные правила?",
+            "options": [
+                {
+                    "id": "a",
+                    "text": "Побеждает метод последнего подключённого трейта в списке use"
+                },
+                {
+                    "id": "b",
+                    "text": "Побеждает метод первого подключённого трейта"
+                },
+                {
+                    "id": "c",
+                    "text": "Методы объединяются в цепочку вызова"
+                },
+                {
+                    "id": "d",
+                    "text": "Fatal error, если конфликт явно не разрешён через insteadof (и при необходимости as)"
+                }
+            ],
+            "correct_option_id": "d",
+            "explanation": "Главное правило разрешения конфликтов методов из нескольких трейтов — оператор `insteadof` (выбор реализации одного трейта вместо другого) и `as` (создание псевдонима или изменение видимости). Простое подключение двух трейтов с одинаковым методом без разрешения конфликта вызывает Fatal error."
+        }
+    ]
+}

@@ -4,6 +4,19 @@ declare(strict_types=1);
 
 require __DIR__ . '/bootstrap.php';
 
+$requestedId = trim((string) ($_GET['id'] ?? ''));
+if ($requestedId !== '') {
+    $loaded = QuizStorage::load($requestedId);
+    if ($loaded !== null) {
+        $currentId = (string) ($_SESSION['quiz']['meta']['id'] ?? '');
+        $_SESSION['quiz'] = $loaded;
+        if ($currentId !== ($loaded['meta']['id'] ?? $requestedId)) {
+            $_SESSION['answers'] = [];
+            $_SESSION['started_at'] = time();
+        }
+    }
+}
+
 $quiz = $_SESSION['quiz'] ?? null;
 if (!is_array($quiz) || empty($quiz['questions'])) {
     header('Location: index.php');

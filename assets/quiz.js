@@ -18,6 +18,48 @@
     error: document.getElementById('error'),
   };
 
+  function appendInlineCode(parent, text) {
+    const parts = String(text).split(/(`[^`]+`)/g);
+    parts.forEach((part) => {
+      if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
+        const code = document.createElement('code');
+        code.className = 'inline-code';
+        code.textContent = part.slice(1, -1);
+        parent.appendChild(code);
+      } else if (part !== '') {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function renderRichText(target, rawText) {
+    target.innerHTML = '';
+    const text = String(rawText ?? '');
+    const blockRegex = /```(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)```/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = blockRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        appendInlineCode(target, text.slice(lastIndex, match.index).replace(/\n+$/, ''));
+      }
+      const pre = document.createElement('pre');
+      pre.className = 'code-block';
+      const code = document.createElement('code');
+      code.textContent = match[1].replace(/\n+$/, '');
+      pre.appendChild(code);
+      target.appendChild(pre);
+      lastIndex = blockRegex.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      const rest = text.slice(lastIndex).replace(/^\n+/, '');
+      if (rest !== '') {
+        appendInlineCode(target, rest);
+      }
+    }
+  }
+
   function currentQuestion() {
     return window.QUIZ.questions[state.index];
   }
@@ -29,7 +71,7 @@
 
     els.counter.textContent = `Вопрос ${n} из ${total}`;
     els.bar.style.width = `${(n / total) * 100}%`;
-    els.question.textContent = q.question;
+    renderRichText(els.question, q.question);
     els.options.innerHTML = '';
     els.feedback.className = 'feedback';
     els.feedbackTitle.textContent = '';
@@ -54,7 +96,7 @@
       input.value = opt.id;
 
       const text = document.createElement('span');
-      text.textContent = opt.text;
+      appendInlineCode(text, opt.text);
 
       label.appendChild(input);
       label.appendChild(text);
@@ -114,11 +156,11 @@
       if (data.correct) {
         els.feedback.className = 'feedback show ok';
         els.feedbackTitle.textContent = 'Верно';
-        els.feedbackText.textContent = 'Можно переходить к следующему вопросу.';
+        renderRichText(els.feedbackText, data.explanation || 'Можно переходить к следующему вопросу.');
       } else {
         els.feedback.className = 'feedback show bad';
         els.feedbackTitle.textContent = 'Неверно';
-        els.feedbackText.textContent = data.explanation || 'Пояснение недоступно.';
+        renderRichText(els.feedbackText, data.explanation || 'Пояснение недоступно.');
       }
     } catch (err) {
       els.error.textContent = err.message || 'Ошибка проверки';

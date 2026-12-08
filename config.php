@@ -2,35 +2,37 @@
 
 declare(strict_types=1);
 
-/**
- * Load .env if present (KEY=VALUE lines).
- */
-function load_env(string $path): void
-{
-    if (!is_file($path)) {
-        return;
-    }
-
-    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    if ($lines === false) {
-        return;
-    }
-
-    foreach ($lines as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#')) {
-            continue;
+if (!function_exists('load_env')) {
+    /**
+     * Load .env if present (KEY=VALUE lines).
+     */
+    function load_env(string $path): void
+    {
+        if (!is_file($path)) {
+            return;
         }
-        if (!str_contains($line, '=')) {
-            continue;
+
+        $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if ($lines === false) {
+            return;
         }
-        [$key, $value] = explode('=', $line, 2);
-        $key = trim($key);
-        $value = trim($value);
-        $value = trim($value, "\"'");
-        if ($key !== '' && getenv($key) === false) {
-            putenv("$key=$value");
-            $_ENV[$key] = $value;
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#')) {
+                continue;
+            }
+            if (!str_contains($line, '=')) {
+                continue;
+            }
+            [$key, $value] = explode('=', $line, 2);
+            $key = trim($key);
+            $value = trim($value);
+            $value = trim($value, "\"'");
+            if ($key !== '' && getenv($key) === false) {
+                putenv("$key=$value");
+                $_ENV[$key] = $value;
+            }
         }
     }
 }
@@ -57,6 +59,7 @@ return [
             'Rust',
             'SQL',
             'HTML/CSS',
+            '1С',
         ],
         'levels' => [
             'beginner' => 'Начинающий',

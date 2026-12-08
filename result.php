@@ -97,12 +97,12 @@ $levelLabel = $levelLabels[$levelKey] ?? $levelKey;
               Вопрос <?= $i + 1 ?> ·
               <?= $row['correct'] ? 'верно' : ($row['answered'] ? 'неверно' : 'без ответа') ?>
             </div>
-            <div><?= h($row['question']) ?></div>
+            <div><?= format_rich_text($row['question']) ?></div>
             <?php if (!$row['correct']): ?>
-              <p class="hint">Ваш ответ: <?= h($row['selected']) ?></p>
-              <p class="hint">Правильный: <?= h($row['right']) ?></p>
-              <p><?= h($row['explanation']) ?></p>
+              <p class="hint">Ваш ответ: <?= format_rich_text($row['selected']) ?></p>
+              <p class="hint">Правильный: <?= format_rich_text($row['right']) ?></p>
             <?php endif; ?>
+            <p><?= format_rich_text($row['explanation']) ?></p>
           </div>
         <?php endforeach; ?>
       </div>

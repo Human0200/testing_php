@@ -105,5 +105,36 @@ prompts/generate_test.md
 src/PromptBuilder.php
 src/AiClient.php
 src/QuizValidator.php
+src/QuizStorage.php
+mcp/server.php
 data/demo_quiz.json
+data/quizzes/
+```
+
+## MCP-сервер (`codequiz`)
+
+В проект встроен stdio MCP-сервер [`mcp/server.php`](mcp/server.php), позволяющий ИИ-агенту (Antigravity и др.) генерировать вопросы/ответы и сохранять готовые тесты напрямую в CodeQuiz без `AI_API_KEY`.
+
+Поддерживаемые инструменты MCP:
+
+- `get_quiz_config` — возвращает список языков, уровней, число вопросов и шаблон промпта;
+- `save_quiz` — валидирует (`QuizValidator`) и сохраняет тест из 20 вопросов в `data/quizzes/<id>.json`, возвращая ссылку `http://localhost:8080/quiz.php?id=<id>`;
+- `list_quizzes` — список сохранённых через MCP тестов;
+- `get_quiz` — чтение теста по `id`;
+- `delete_quiz` — удаление теста по `id`.
+
+Пример конфигурации `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "codequiz": {
+      "command": "php",
+      "args": ["/Volumes/CUSU256DOC/programming/testing_php/mcp/server.php"],
+      "env": {
+        "CODEQUIZ_BASE_URL": "http://localhost:8080"
+      }
+    }
+  }
+}
 ```

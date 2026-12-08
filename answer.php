@@ -45,10 +45,7 @@ $response = [
     'ok' => true,
     'correct' => $isCorrect,
     'correct_option_id' => $correct,
+    'explanation' => (string) $question['explanation'],
 ];
-
-if (!$isCorrect) {
-    $response['explanation'] = (string) $question['explanation'];
-}
 
 json_response($response);
